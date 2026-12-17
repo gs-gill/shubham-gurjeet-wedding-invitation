@@ -2,7 +2,13 @@
 
 This is a static wedding invitation site that can be hosted on GitHub Pages. Open `index.html` locally to preview it. All page files use relative paths, so the site also works in a GitHub Pages project repository.
 
-The hero and celebration cards use `royal-botanical-card.webp` with editable text overlaid by `royal-botanical.css`. The artwork was created for this invitation from the supplied visual reference; the Instagram interface and sample event details are not part of the website.
+The opening invitation uses the original scroll, floral decorations, palace motif, and petals from `styles.css`. The celebration cards use `royal-botanical-card.webp` with editable text overlaid by `royal-botanical.css`. The card artwork was created from the supplied visual reference; the Instagram interface and sample event details are not part of the website.
+
+The date in the opening invitation opens a prefilled Google Calendar event for the wedding ceremony on 19 January 2027 at 11:00 pm India time. It uses a one-hour end time because no finish time was provided. Visitors review and save the event in their own calendar.
+
+## Background music
+
+`background-music.js` randomly starts with `aaj-sajeya.mp3` or `rab-ne-banaiyan-jodiyan.mp3`, then alternates between them. There is no visible player. It tries to play automatically when the page opens and retries on the visitor's first tap or key press if their browser blocks autoplay with sound. The MP3 files must remain beside `index.html` when publishing.
 
 ## Publish on GitHub Pages
 

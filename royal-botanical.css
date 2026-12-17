@@ -1,13 +1,6 @@
-/* Royal botanical stationery, based on the supplied invitation reference. */
-.hero{background:#e7ddbd;min-height:880px;height:auto;max-height:none;padding:80px 20px 55px}
-.hero:before,.hero:after{display:none}
-.hero-canvas,#petals{display:none}
-.hero-content{padding-top:0}
-.hero .scroll-card{width:min(600px,90vw);min-height:690px;padding:80px 6% 170px 30%;background:#fcf3de url('royal-botanical-card.webp') center/100% 100% no-repeat;border:1px solid #cabd98;border-radius:4px;box-shadow:0 12px 26px #51462a35}
-.hero .scroll-rod{display:none}
-.hero .monogram{font-size:58px;margin:12px 0 26px}
-.hero h1{font-size:clamp(36px,4vw,56px);line-height:1.05}
-.hero .hero-subtitle{line-height:1.5}
+/* Royal botanical stationery for the celebration cards. */
+a.date-pill{display:inline-block;text-decoration:none}
+a.date-pill:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .celebrations{background:#e7ddbd;padding-bottom:95px}
 .celebrations .eyebrow{color:#615b43}
 .carousel-wrap{max-width:1380px}
@@ -29,14 +22,6 @@
 .theme-pill em{font-size:20px}
 .theme-dots i{width:26px;height:26px}
 @media(max-width:700px){
-  .hero{min-height:0;padding:70px 0 46px}
-  .hero .scroll-card{width:min(460px,94vw);min-height:590px;padding:75px 5% 135px 30%}
-  .hero .monogram{font-size:44px;margin:5px 0 20px}
-  .hero h1{font-size:clamp(27px,7.4vw,42px)}
-  .hero .hero-subtitle{font-size:16px;line-height:1.35;margin-bottom:18px}
-  .hero .date-pill{font-size:15px;padding:8px 10px}
-  .hero .hint{font-size:13px}
-  .hero .hero-place{font-size:15px}
   .celebrations{padding-top:70px}
   .event-track{gap:18px;padding:10px calc((100% - min(460px,92vw))/2) 25px}
   .event-card{flex-basis:min(460px,92vw)}
@@ -48,7 +33,7 @@
   .event-card h3{font-size:clamp(24px,6.5vw,37px);margin-bottom:4%}
   .event-card .time{font-size:clamp(14px,3.8vw,18px)}
   .event-card .place{font-size:clamp(12px,3.15vw,15px);line-height:1.15}
-  .arrow{top:45%;width:36px;height:36px;font-size:27px}
+  .arrow{display:none}
 }
 @media(max-width:380px){
   .card-date{margin-bottom:12%}
