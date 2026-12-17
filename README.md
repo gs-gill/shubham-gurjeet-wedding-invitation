@@ -2,6 +2,8 @@
 
 This is a static wedding invitation site that can be hosted on GitHub Pages. Open `index.html` locally to preview it. All page files use relative paths, so the site also works in a GitHub Pages project repository.
 
+The hero and celebration cards use `royal-botanical-card.webp` with editable text overlaid by `royal-botanical.css`. The artwork was created for this invitation from the supplied visual reference; the Instagram interface and sample event details are not part of the website.
+
 ## Publish on GitHub Pages
 
 1. Create a GitHub repository and copy the contents of this folder to its root.
