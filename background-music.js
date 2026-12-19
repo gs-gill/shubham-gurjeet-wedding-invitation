@@ -2,49 +2,36 @@ const weddingTracks = ['aaj-sajeya.mp3', 'rab-ne-banaiyan-jodiyan.mp3'];
 const weddingAudio = new Audio();
 let currentTrack = Math.floor(Math.random() * weddingTracks.length);
 let failedTracks = 0;
+let opened = false;
 
-weddingAudio.preload = 'metadata';
+function playMusic() {
+  weddingAudio.play().catch(error => {
+    if (error.name === 'NotAllowedError') {
+      document.addEventListener('click', playMusic, { once: true, capture: true });
+    }
+  });
+}
+
+function nextTrack() {
+  currentTrack = (currentTrack + 1) % weddingTracks.length;
+  weddingAudio.src = weddingTracks[currentTrack];
+  if (opened) playMusic();
+}
+
+weddingAudio.addEventListener('playing', () => { failedTracks = 0; });
+weddingAudio.addEventListener('ended', nextTrack);
+weddingAudio.addEventListener('error', () => {
+  if (++failedTracks < weddingTracks.length) nextTrack();
+});
+weddingAudio.preload = 'auto';
 weddingAudio.volume = 0.6;
 weddingAudio.src = weddingTracks[currentTrack];
 
-function tryPlayWeddingMusic() {
-  const attempt = weddingAudio.play();
-  if (attempt && typeof attempt.catch === 'function') {
-    attempt.catch(() => {
-      // Browsers may require a visitor gesture before audible playback.
-    });
-  }
-}
-
-function stopWaitingForGesture() {
-  document.removeEventListener('pointerdown', tryPlayWeddingMusic, true);
-  document.removeEventListener('keydown', tryPlayWeddingMusic, true);
-}
-
-document.addEventListener('pointerdown', tryPlayWeddingMusic, true);
-document.addEventListener('keydown', tryPlayWeddingMusic, true);
-weddingAudio.addEventListener('playing', () => {
-  failedTracks = 0;
-  stopWaitingForGesture();
-});
-
-weddingAudio.addEventListener('ended', () => {
-  currentTrack = (currentTrack + 1) % weddingTracks.length;
-  weddingAudio.src = weddingTracks[currentTrack];
-  document.addEventListener('pointerdown', tryPlayWeddingMusic, true);
-  document.addEventListener('keydown', tryPlayWeddingMusic, true);
-  tryPlayWeddingMusic();
-});
-
-weddingAudio.addEventListener('error', () => {
-  failedTracks += 1;
-  if (failedTracks < weddingTracks.length) {
-    currentTrack = (currentTrack + 1) % weddingTracks.length;
-    weddingAudio.src = weddingTracks[currentTrack];
-    tryPlayWeddingMusic();
-  } else {
-    stopWaitingForGesture();
-  }
-});
-
-tryPlayWeddingMusic();
+document.querySelector('.open-invitation').addEventListener('click', event => {
+  opened = true;
+  playMusic();
+  document.querySelector('#invitation-card').classList.add('is-open');
+  const details = document.querySelector('#invitation-details');
+  details.inert = false;
+  if (event.detail === 0) details.querySelector('.calendar-date').focus({ preventScroll: true });
+}, { once: true });
