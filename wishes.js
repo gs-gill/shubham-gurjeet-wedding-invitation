@@ -1,5 +1,7 @@
 (() => {
-  const database = 'https://shubham-gurjeet-wishes-default-rtdb.asia-southeast1.firebasedatabase.app';
+  const preview = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) || location.protocol === 'file:';
+  const database = preview ? 'http://127.0.0.1:9180'
+    : 'https://shubham-gurjeet-wishes-default-rtdb.asia-southeast1.firebasedatabase.app';
   const byId = id => document.getElementById(id);
   const form = byId('wishes-form');
   const submit = form.querySelector('button');
@@ -8,10 +10,7 @@
   const list = byId('wish-list');
   const nav = byId('wall-nav');
   form.addEventListener('submit', send);
-  if (!database) {
-    state.textContent = 'The wishes wall is awaiting connection.';
-    return;
-  }
+  if (preview) form.nextElementSibling.textContent = 'Local preview only. Test wishes stay on this computer.';
   const url = database + '/wishes.json';
   const entries = new Map();
   const stream = new EventSource(url + '?orderBy=%22%24key%22&limitToLast=100');
@@ -64,7 +63,16 @@
     notice.textContent = 'Sending your wish…';
     try {
       const response = await fetch(url, {method:'POST', body:JSON.stringify({name,message}), signal:AbortSignal.timeout(15000)});
+      if (response.status === 401 || response.status === 403) {
+        notice.textContent = 'The guestbook refused this wish. Your message is still here. Please contact the hosts.';
+        return;
+      }
       if (!response.ok) throw Error();
+      const {name: key} = await response.json();
+      if (!key) throw Error();
+      // The stream may arrive before or after the write acknowledgment.
+      entries.set(key, {name, message});
+      render();
       form.reset();
       notice.textContent = 'Thank you for sharing your blessing!';
       list.scrollLeft = 0;

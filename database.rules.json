@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "wishes": {
+      ".read": "query.orderByKey && query.limitToLast != null && query.limitToLast <= 100",
+      "$id": {
+        ".write": "!data.exists() && newData.exists() && $id.matches(/^[-_a-zA-Z0-9]{20}$/)",
+        ".validate": "newData.hasChildren(['name','message'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 60 && newData.val().length > 0 && !newData.val().matches(/^[ ]*$/)"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length <= 500 && newData.val().length > 0 && !newData.val().matches(/^[ ]*$/)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
+
+
