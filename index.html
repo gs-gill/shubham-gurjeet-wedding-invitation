@@ -67,8 +67,13 @@
     <section class="wishes fabric-light" id="wishes" aria-labelledby="wishes-title">
       <div class="section-heading"><span class="heading-line"></span><h2 id="wishes-title">Write a Wish</h2><span class="heading-line"></span></div>
       <p class="section-subtitle">Send your love and blessings for our new journey together.</p>
-      <form id="wishes-form"><label class="sr-only" for="guest-name">Your name</label><input id="guest-name" maxlength="60" required placeholder="Your Name"><label class="sr-only" for="guest-message">Your message</label><textarea id="guest-message" maxlength="500" required placeholder="Your Message"></textarea><button type="submit" class="solid-button">✎ &nbsp; Save your wish</button></form>
-      <p class="notice" id="wish-notice" role="status">Wishes are saved on this device only.</p><div id="wish-list" class="wish-list"></div>
+      <form id="wishes-form"><label class="sr-only" for="guest-name">Your name</label><input id="guest-name" maxlength="60" required placeholder="Your Name"><label class="sr-only" for="guest-message">Your message</label><textarea id="guest-message" maxlength="500" required placeholder="Your Message"></textarea><button type="submit" disabled class="solid-button">✎ &nbsp; Send Your Wishes</button></form>
+      <p class="notice">Your name and wish will be visible to everyone who visits this invitation.</p>
+      <p id="wish-notice" role="status"></p>
+      <h3 class="wall-title">Wall of Blessings</h3>
+      <p id="wall-state" role="status">Loading wishes…</p>
+      <div id="wish-list" class="wish-list" role="region" aria-label="Wedding wishes" tabindex="0"></div>
+      <div id="wall-nav" hidden><button type="button" aria-label="Previous wish">←</button> <button type="button" aria-label="Next wish">→</button></div>
     </section>
     <section class="photos fabric-dark" id="photos" aria-labelledby="photos-title">
       <div class="section-heading light-heading"><span class="heading-line"></span><h2 id="photos-title">Your Photo Moments</h2><span class="heading-line"></span></div>
@@ -114,6 +119,6 @@
       <button aria-label="Next photo">›</button>
     </div>
   </dialog>
-  <script src="script.js"></script><script src="background-music.js"></script>
+  <script src="script.js"></script><script src="wishes.js"></script><script src="background-music.js"></script>
 </body>
 </html>

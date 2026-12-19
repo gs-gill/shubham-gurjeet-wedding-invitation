@@ -77,36 +77,6 @@ function openEvent(index) {
 document.querySelector('#dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
-const wishKey = 'shubham-gurjeet-wishes';
-const wishList = document.querySelector('#wish-list');
-function readWishes() { try { return JSON.parse(localStorage.getItem(wishKey) || '[]'); } catch { return []; } }
-function renderWishes() {
-  wishList.replaceChildren();
-  readWishes().forEach(wish => {
-    const item = document.createElement('div');
-    item.className = 'wish';
-    const message = document.createElement('p');
-    const name = document.createElement('small');
-    message.textContent = '“' + wish.message + '”';
-    name.textContent = wish.name.toUpperCase();
-    item.append(message, name);
-    wishList.append(item);
-  });
-}
-renderWishes();
-document.querySelector('#wishes-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = document.querySelector('#guest-name').value.trim();
-  const message = document.querySelector('#guest-message').value.trim();
-  if (!name || !message) return;
-  const wishes = readWishes();
-  wishes.unshift({ name, message });
-  localStorage.setItem(wishKey, JSON.stringify(wishes.slice(0, 50)));
-  renderWishes();
-  e.target.reset();
-  document.querySelector('#wish-notice').textContent = 'Wish saved on this device.';
-});
-
 const strip = document.querySelector('.memory-photos');
 const gallery = document.querySelector('#gallery');
 const largePhoto = gallery.querySelector('img');

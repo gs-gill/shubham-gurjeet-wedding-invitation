@@ -19,7 +19,7 @@ The date in the opening invitation opens a prefilled Google Calendar event for t
 
 ## Photos and wishes
 
-The three gallery images are wedding-inspired textile photographs, not personal photos. Added photos replace the textile preview and persist in IndexedDB in the same browser when storage is available. View gallery opens all saved photos. Wishes are saved only in the visitor's browser. Shared wishes and guest uploads require a database, storage, and moderation service.
+The three gallery images are wedding-inspired textile photographs, not personal photos. Added photos replace the textile preview and persist in IndexedDB in the same browser when storage is available. View gallery opens all saved photos. The wall displays the latest 100 public wishes from Firebase Realtime Database. Remove unwanted entries under wishes in the Firebase console. Earlier private wishes stay on the original device.
 
 ## Event details to check
 
